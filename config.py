@@ -10,4 +10,4 @@ class Config(object):
     API_ID = int(os.environ.get("API_ID"))
     API_HASH = os.environ.get("API_HASH")
     # Update Channel Username
-    UPDATE_CHANNEL = os.environ.get("UPDATE_CHANNEL")
+    UPDATE_CHANNEL = (os.environ.get("UPDATE_CHANNEL") or "").strip().lstrip("@")
