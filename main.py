@@ -7,9 +7,9 @@ from config import Config
  
 Telegram = Client(
     "Telegram ID Bot",
-    bot_token = os.environ["BOT_TOKEN"],
-    api_id = int(os.environ["API_ID"]),
-    api_hash = os.environ["API_HASH"]
+    bot_token = Config.BOT_TOKEN,
+    api_id = Config.API_ID,
+    api_hash = Config.API_HASH
 )
 
 @Telegram.on_message(filters.private & filters.command(["start"]))
@@ -33,6 +33,6 @@ START_BUTTON = InlineKeyboardMarkup(
              [[
              InlineKeyboardButton('♻️ Updates Channel ♻️', url=f"https://telegram.me/{Config.UPDATE_CHANNEL}")
              ]]
-        )
+        ) if Config.UPDATE_CHANNEL else None
 
 Telegram.run()
